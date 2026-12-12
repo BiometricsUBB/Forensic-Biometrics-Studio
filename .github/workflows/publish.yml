@@ -50,6 +50,7 @@ jobs:
               uses: astral-sh/setup-uv@v3
               with:
                   enable-cache: true
+                  cache-dependency-glob: "scripts/pyfing-requirements.txt"
 
             - name: cache pyfing PyInstaller venv
               uses: actions/cache@v4
@@ -65,9 +66,9 @@ jobs:
                   path: .cache-r
                   key: ${{ runner.os }}-r-installer-${{ hashFiles('scripts/build-r-runtime.cjs') }}
 
-            - name: install R (macOS)
+            - name: install R and libomp (macOS)
               if: runner.os == 'macOS'
-              run: brew install --quiet r
+              run: brew install --quiet r libomp
 
             - name: install frontend dependencies
               run: pnpm install
