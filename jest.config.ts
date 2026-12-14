@@ -16,6 +16,7 @@ const config: Config = {
     moduleNameMapper: {
         "^.+\\.css(\\?raw)?$": "<rootDir>/__tests__/mocks/styleMock.ts",
         "^@/(.*)$": "<rootDir>/src/$1",
+        "\\.(css|less|scss|sass)(\\?raw)?$": "<rootDir>/__mocks__/styleMock.js",
     },
     testPathIgnorePatterns: ["/node_modules/"],
     testRegex: ".*.(test|spec).(j|t)s[x]?$",

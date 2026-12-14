@@ -499,7 +499,9 @@ describe("shoeprint report modules", () => {
                 shoeprintReport.generateShoeprintReportPdfWithDialog(
                     baseOptions
                 )
-            ).rejects.toThrow("Shoeprint report failed at check-working-mode");
+            ).rejects.toThrow(
+                "Report failed at check-working-mode: Report generation is available only for shoeprints."
+            );
             consoleErrorSpy.mockRestore();
         });
 

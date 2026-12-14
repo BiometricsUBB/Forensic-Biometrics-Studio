@@ -2,14 +2,23 @@
 import "@testing-library/jest-dom";
 import React from "react";
 import * as nodeCrypto from "node:crypto";
+import { TextDecoder, TextEncoder } from "node:util";
 
 const nodeGlobal = global as typeof global & {
     React?: typeof React;
     crypto?: typeof nodeCrypto & { randomUUID?: () => string };
+    TextEncoder?: typeof TextEncoder;
+    TextDecoder?: typeof TextDecoder;
 };
 
 if (!nodeGlobal.React) {
     nodeGlobal.React = React;
+}
+
+if (typeof nodeGlobal.TextEncoder === "undefined") {
+    nodeGlobal.TextEncoder = TextEncoder;
+    // @ts-expect-error polyfill
+    nodeGlobal.TextDecoder = TextDecoder;
 }
 
 if (!nodeGlobal.crypto) {

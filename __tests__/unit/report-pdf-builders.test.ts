@@ -420,7 +420,9 @@ describe("generate-report-pdf helpers and PDF export", () => {
 
             await expect(
                 reportPdf.generateReportPdfWithDialog(baseOptions)
-            ).rejects.toThrow("Report failed at get-viewports");
+            ).rejects.toThrow(
+                "Report failed at get-sprites: Viewports are not ready."
+            );
             consoleErrorSpy.mockRestore();
         });
 
