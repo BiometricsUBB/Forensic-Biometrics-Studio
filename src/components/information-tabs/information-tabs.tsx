@@ -8,9 +8,11 @@ import { WORKING_MODE } from "@/views/selectMode";
 import { MarkingsInfo } from "./markings-info/markings-info";
 import { DebugInfo } from "./debug-info/debug-info";
 import { SignatureParamsInfo } from "./signature-params/signature-params-info";
+import { ExpertMetadataPanel } from "./expert-metadata/expert-metadata-panel";
 
 const enum TABS {
     MARKINGS = "markings",
+    EXPERT_METADATA = "expert-metadata",
     PARAMETERS = "parameters",
     DEBUG = "debug",
 }
@@ -49,6 +51,13 @@ export function InformationTabs() {
             <TabsList className="w-fit flex space-x-1">
                 <TabsTrigger value={TABS.MARKINGS}>{t("Markings")}</TabsTrigger>
 
+                <TabsTrigger
+                    value={TABS.EXPERT_METADATA}
+                    className="w-auto min-w-[9rem] px-2.5"
+                >
+                    {t("Expert metadata")}
+                </TabsTrigger>
+
                 {isSignatureMode && (
                     <TabsTrigger value={TABS.PARAMETERS}>
                         {t("Parameters")}
@@ -64,6 +73,13 @@ export function InformationTabs() {
                 className="w-full overflow-hidden"
             >
                 <MarkingsInfo tableHeight={tableHeight} />
+            </TabsContent>
+
+            <TabsContent
+                value={TABS.EXPERT_METADATA}
+                className="w-full flex-1 min-h-0 overflow-auto"
+            >
+                <ExpertMetadataPanel />
             </TabsContent>
 
             {isSignatureMode && (

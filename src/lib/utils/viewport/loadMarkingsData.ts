@@ -4,6 +4,7 @@ import {
 } from "@/components/pixi/canvas/hooks/useCanvasContext";
 import { showErrorDialog } from "@/lib/errors/showErrorDialog";
 import { MarkingsStore } from "@/lib/stores/Markings";
+import { ExpertMetadataStore } from "@/lib/stores/ExpertMetadata";
 import { getVersion } from "@tauri-apps/api/app";
 import {
     confirm as confirmFileSelectionDialog,
@@ -322,6 +323,14 @@ export async function loadMarkingsData(filePath: string, canvasId: CANVAS_ID) {
     );
     MarkingsStore(canvasId).actions.labelGenerator.reset();
     MarkingsStore(oppositeId).actions.labelGenerator.reset();
+
+    if (fileContentJson.metadata.expertRecord) {
+        ExpertMetadataStore(canvasId).actions.record.loadFromImport(
+            fileContentJson.metadata.expertRecord
+        );
+    } else {
+        ExpertMetadataStore(canvasId).actions.record.reset();
+    }
 }
 
 export async function loadMarkingsDataWithDialog(viewport: Viewport) {
