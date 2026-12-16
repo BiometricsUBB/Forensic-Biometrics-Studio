@@ -123,36 +123,41 @@ export function ExpertMetadataPanel() {
     const noteError = translateValidationKey(validationErrors.note);
 
     return (
-        <div className="w-full h-full overflow-auto p-2 text-foreground">
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-                <Card className="bg-card/80 dark:bg-card/90 border-border/60 shadow-sm">
-                    <CardHeader className="p-3 pb-2 flex flex-row items-center justify-between space-y-0">
-                        <CardTitle className="text-sm font-semibold flex items-center gap-1.5 text-card-foreground">
-                            <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-                            <span>{t("Expert metadata")}</span>
+        <div className="w-full h-full min-w-0 overflow-y-auto overflow-x-hidden p-1.5 text-foreground">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-2.5 min-w-0">
+                <Card className="min-w-0 overflow-hidden bg-card/80 dark:bg-card/90 border-border/60 shadow-sm">
+                    <CardHeader className="p-2.5 pb-2 flex flex-row flex-wrap items-center justify-between gap-1.5 space-y-0">
+                        <CardTitle className="text-sm font-semibold flex items-center gap-1.5 text-card-foreground min-w-0">
+                            <ShieldCheck className="h-4 w-4 text-card-foreground/80 shrink-0" />
+                            <span className="break-words">
+                                {t("Expert metadata")}
+                            </span>
                         </CardTitle>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 shrink-0">
                             {isDirty ? (
                                 <span className="text-[11px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground border border-border/50">
                                     {t("Unsaved changes")}
                                 </span>
                             ) : lastSavedAt ? (
-                                <span className="text-[11px] px-2 py-0.5 rounded-full bg-primary/15 text-foreground border border-primary/40 flex items-center gap-1">
-                                    <CheckCircle2 className="h-3 w-3 text-primary" />
+                                <span className="text-[11px] px-2 py-0.5 rounded-full bg-primary/15 text-foreground border border-border/60 flex items-center gap-1">
+                                    <CheckCircle2 className="h-3 w-3 text-card-foreground/80" />
                                     {t("Verified")}
                                 </span>
                             ) : null}
                         </div>
                     </CardHeader>
 
-                    <CardContent className="p-3 pt-1">
-                        <form onSubmit={handleSubmit} className="space-y-2.5">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                <div className="flex flex-col gap-1">
-                                    <div className="flex items-center justify-between gap-1">
+                    <CardContent className="p-2.5 pt-1 min-w-0">
+                        <form
+                            onSubmit={handleSubmit}
+                            className="space-y-2.5 min-w-0"
+                        >
+                            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))] gap-2.5 min-w-0">
+                                <div className="flex flex-col gap-1 min-w-0">
+                                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
                                         <Label
                                             htmlFor={expertNameInputId}
-                                            className="text-xs text-foreground"
+                                            className="text-xs text-foreground leading-snug"
                                         >
                                             {t("Expert identifier")}
                                         </Label>
@@ -167,7 +172,7 @@ export function ExpertMetadataPanel() {
                                                             defaultExpertName
                                                         )
                                                     }
-                                                    className="text-[11px] text-primary hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded px-1"
+                                                    className="text-[11px] text-foreground/80 hover:text-foreground underline underline-offset-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded"
                                                 >
                                                     {t("Use default expert")}
                                                 </button>
@@ -189,7 +194,7 @@ export function ExpertMetadataPanel() {
                                         )}
                                         aria-invalid={Boolean(expertNameError)}
                                         className={cn(
-                                            "h-8 text-xs bg-background/80 dark:bg-background/60 text-foreground",
+                                            "h-8 min-w-0 w-full text-xs bg-background/80 dark:bg-background/60 text-foreground",
                                             expertNameError && ERROR_FIELD_CLASS
                                         )}
                                     />
@@ -203,10 +208,10 @@ export function ExpertMetadataPanel() {
                                     )}
                                 </div>
 
-                                <div className="flex flex-col gap-1">
+                                <div className="flex flex-col gap-1 min-w-0">
                                     <Label
                                         htmlFor={analysisDateInputId}
-                                        className="text-xs text-foreground"
+                                        className="text-xs text-foreground leading-snug"
                                     >
                                         {t("Analysis date")}
                                     </Label>
@@ -225,7 +230,7 @@ export function ExpertMetadataPanel() {
                                             analysisDateError
                                         )}
                                         className={cn(
-                                            "h-8 text-xs bg-background/80 dark:bg-background/60 text-foreground dark:[color-scheme:dark]",
+                                            "h-8 min-w-0 w-full text-xs bg-background/80 dark:bg-background/60 text-foreground dark:[color-scheme:dark]",
                                             analysisDateError &&
                                                 ERROR_FIELD_CLASS
                                         )}
@@ -241,11 +246,11 @@ export function ExpertMetadataPanel() {
                                 </div>
                             </div>
 
-                            <div className="flex flex-col gap-1">
-                                <div className="flex items-center justify-between gap-2">
+                            <div className="flex flex-col gap-1 min-w-0">
+                                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
                                     <Label
                                         htmlFor={confidenceGroupId}
-                                        className="text-xs text-foreground"
+                                        className="text-xs text-foreground leading-snug"
                                     >
                                         {t("Confidence level")} (1–5)
                                     </Label>
@@ -262,7 +267,7 @@ export function ExpertMetadataPanel() {
                                     id={confidenceGroupId}
                                     role="radiogroup"
                                     aria-label={t("Confidence level")}
-                                    className="grid grid-cols-5 gap-1.5"
+                                    className="grid grid-cols-5 gap-1 min-w-0"
                                 >
                                     {EXPERT_CONFIDENCE_LEVELS.map(level => {
                                         const isSelected =
@@ -286,7 +291,7 @@ export function ExpertMetadataPanel() {
                                                     )
                                                 }
                                                 className={cn(
-                                                    "h-7 px-2 text-xs font-semibold tabular-nums",
+                                                    "h-7 px-0 min-w-0 w-full text-xs font-semibold tabular-nums",
                                                     !isSelected &&
                                                         "bg-background/70 dark:bg-background/50 text-foreground hover:bg-accent hover:text-accent-foreground"
                                                 )}
@@ -307,8 +312,8 @@ export function ExpertMetadataPanel() {
                                 )}
                             </div>
 
-                            <div className="flex flex-col gap-1">
-                                <div className="flex items-center justify-between">
+                            <div className="flex flex-col gap-1 min-w-0">
+                                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
                                     <Label
                                         htmlFor={noteInputId}
                                         className="text-xs text-foreground"
@@ -334,7 +339,7 @@ export function ExpertMetadataPanel() {
                                     placeholder={t("Expert note placeholder")}
                                     aria-invalid={Boolean(noteError)}
                                     className={cn(
-                                        "min-h-[56px] text-xs resize-y bg-background/80 dark:bg-background/60 text-foreground",
+                                        "min-h-[56px] min-w-0 w-full text-xs resize-y bg-background/80 dark:bg-background/60 text-foreground",
                                         noteError && ERROR_FIELD_CLASS
                                     )}
                                 />
@@ -348,7 +353,7 @@ export function ExpertMetadataPanel() {
                                 )}
                             </div>
 
-                            <div className="flex items-center justify-end gap-2 pt-1">
+                            <div className="flex flex-wrap items-center justify-end gap-1.5 pt-1">
                                 <Button
                                     type="button"
                                     variant="outline"
@@ -356,14 +361,14 @@ export function ExpertMetadataPanel() {
                                     onClick={() =>
                                         store.actions.metadata.clearForm()
                                     }
-                                    className="h-7 text-xs"
+                                    className="h-auto min-h-7 py-1 px-2.5 text-xs whitespace-normal text-center max-w-full"
                                 >
                                     {t("Clear")}
                                 </Button>
                                 <Button
                                     type="submit"
                                     size="sm"
-                                    className="h-7 text-xs"
+                                    className="h-auto min-h-7 py-1 px-2.5 text-xs whitespace-normal text-center max-w-full"
                                 >
                                     {t("Save verification")}
                                 </Button>
@@ -372,12 +377,14 @@ export function ExpertMetadataPanel() {
                     </CardContent>
                 </Card>
 
-                <Card className="bg-card/80 dark:bg-card/90 border-border/60 shadow-sm flex flex-col">
-                    <CardHeader className="p-3 pb-2 flex flex-row items-center justify-between space-y-0">
-                        <CardTitle className="text-sm font-semibold flex items-center gap-1.5 text-card-foreground">
-                            <History className="h-4 w-4 text-primary shrink-0" />
-                            <span>{t("Verification history")}</span>
-                            <span className="text-xs font-normal text-muted-foreground tabular-nums">
+                <Card className="min-w-0 overflow-hidden bg-card/80 dark:bg-card/90 border-border/60 shadow-sm flex flex-col">
+                    <CardHeader className="p-2.5 pb-2 flex flex-row flex-wrap items-center justify-between gap-1.5 space-y-0">
+                        <CardTitle className="text-sm font-semibold flex items-center gap-1.5 text-card-foreground min-w-0">
+                            <History className="h-4 w-4 text-card-foreground/80 shrink-0" />
+                            <span className="break-words">
+                                {t("Verification history")}
+                            </span>
+                            <span className="text-xs font-normal text-muted-foreground tabular-nums shrink-0">
                                 ({verificationHistory.length})
                             </span>
                         </CardTitle>
@@ -389,7 +396,7 @@ export function ExpertMetadataPanel() {
                                 onClick={() =>
                                     store.actions.history.clearHistory()
                                 }
-                                className="h-6 px-2 text-[11px] text-muted-foreground hover:text-destructive"
+                                className="h-auto min-h-6 py-0.5 px-2 text-[11px] text-muted-foreground hover:text-destructive whitespace-normal"
                             >
                                 {t("Clear history")}
                             </Button>
@@ -398,7 +405,7 @@ export function ExpertMetadataPanel() {
 
                     <Separator className="bg-border/40" />
 
-                    <CardContent className="p-3 pt-2 flex-1 overflow-auto">
+                    <CardContent className="p-2.5 pt-2 flex-1 overflow-auto min-w-0">
                         {verificationHistory.length === 0 ? (
                             <div className="flex flex-col items-center justify-center h-full min-h-[120px] text-center text-xs text-muted-foreground gap-1.5">
                                 <History className="h-5 w-5 opacity-50" />
