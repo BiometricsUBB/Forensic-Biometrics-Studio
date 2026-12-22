@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/menubar";
 import { WORKING_MODE } from "@/views/selectMode";
 import { MarkingsStore } from "@/lib/stores/Markings";
+import { ExpertMetadataStore } from "@/lib/stores/ExpertMetadata";
 import { CANVAS_ID } from "@/components/pixi/canvas/hooks/useCanvasContext";
 import { WorkingModeStore } from "@/lib/stores/WorkingMode";
 import { useTranslation } from "react-i18next";
@@ -69,6 +70,8 @@ export function ModeMenu() {
         MarkingsStore(CANVAS_ID.RIGHT).actions.markings.reset();
         MarkingsStore(CANVAS_ID.LEFT).actions.labelGenerator.reset();
         MarkingsStore(CANVAS_ID.RIGHT).actions.labelGenerator.reset();
+        ExpertMetadataStore(CANVAS_ID.LEFT).actions.record.reset();
+        ExpertMetadataStore(CANVAS_ID.RIGHT).actions.record.reset();
 
         setWorkingMode(mode);
     };

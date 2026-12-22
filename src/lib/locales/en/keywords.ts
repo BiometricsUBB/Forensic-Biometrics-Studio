@@ -157,6 +157,40 @@ const d: Dictionary = {
     Round: "Round",
     Oval: "Oval",
     "Initializing...": "Initializing...",
+    "Expert metadata": "Expert metadata",
+    "Expert identifier": "Expert name / ID",
+    "Expert identifier placeholder": "e.g. Dr. Jan Kowalski (EXP-042)",
+    "Analysis date": "Analysis date",
+    "Confidence level": "Confidence level",
+    "Confidence level 1": "Very low",
+    "Confidence level 2": "Low",
+    "Confidence level 3": "Moderate",
+    "Confidence level 4": "High",
+    "Confidence level 5": "Very high",
+    "Expert note": "Note",
+    "Expert note placeholder":
+        "Enter analysis observations, quality remarks, or justification...",
+    "Save verification": "Save & verify",
+    "Verification history": "Verification history",
+    "No verification history yet": "No verification entries recorded yet",
+    "Restore to form": "Restore to form",
+    "Delete entry": "Delete entry",
+    "Clear history": "Clear history",
+    "Unsaved changes": "Unsaved",
+    Verified: "Verified",
+    "Verification saved":
+        "Expert metadata saved and added to verification history",
+    "Verification entry restored": "Verification entry restored to form",
+    "Expert identifier is required": "Expert name / ID is required",
+    "Expert identifier is too long": "Expert name / ID exceeds maximum length",
+    "Analysis date is required": "Analysis date is required",
+    "Invalid analysis date format":
+        "Invalid analysis date format (expected YYYY-MM-DD)",
+    "Confidence level must be between 1 and 5":
+        "Confidence level must be between 1 and 5",
+    "Note exceeds maximum length":
+        "Note exceeds maximum length (1000 characters)",
+    "Use default expert": "Use default",
 };
 
 export default d;

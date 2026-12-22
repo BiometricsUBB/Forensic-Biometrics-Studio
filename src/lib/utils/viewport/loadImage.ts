@@ -24,6 +24,7 @@ import { exists } from "@tauri-apps/plugin-fs";
 import { Sprite } from "pixi.js";
 import { GlobalStateStore } from "@/lib/stores/GlobalState";
 import { RotationStore } from "@/lib/stores/Rotation/Rotation";
+import { ExpertMetadataStore } from "@/lib/stores/ExpertMetadata";
 import { GlobalHistoryManager } from "@/lib/stores/History/HistoryManager";
 import { loadSprite } from "./loadSprite";
 
@@ -97,6 +98,7 @@ export async function loadImage(
         MarkingsStore(
             getOppositeCanvasId(canvasId)
         ).actions.labelGenerator.reset();
+        ExpertMetadataStore(canvasId).actions.record.reset();
     }
 
     const newLeftHash = MarkingsStore(CANVAS_ID.LEFT).state.markingsHash;

@@ -260,6 +260,10 @@ tr[data-state="selected"] button {
     [class*="dark"] img.logo {
         filter: invert(1);
     }
+
+    [class*="dark"] input[type="date"] {
+        color-scheme: dark;
+    }
 }
 
 @layer base {
