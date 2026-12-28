@@ -157,6 +157,42 @@ const d: Dictionary = {
     Round: "Okrągły",
     Oval: "Owalny",
     "Initializing...": "Inicjalizowanie...",
+    "Expert metadata": "Metadane eksperta",
+    "Expert identifier": "Imię / identyfikator eksperta",
+    "Expert identifier placeholder": "np. dr Jan Kowalski (EXP-042)",
+    "Analysis date": "Data analizy",
+    "Confidence level": "Poziom pewności",
+    "Confidence level 1": "Bardzo niski",
+    "Confidence level 2": "Niski",
+    "Confidence level 3": "Umiarkowany",
+    "Confidence level 4": "Wysoki",
+    "Confidence level 5": "Bardzo wysoki",
+    "Expert note": "Notatka",
+    "Expert note placeholder":
+        "Wprowadź uwagi z analizy, ocenę jakości śladu lub uzasadnienie...",
+    "Save verification": "Zapisz i zweryfikuj",
+    "Verification history": "Historia weryfikacji",
+    "No verification history yet": "Brak zapisanych wpisów weryfikacji",
+    "Restore to form": "Przywróć do formularza",
+    "Delete entry": "Usuń wpis",
+    "Clear history": "Wyczyść historię",
+    "Unsaved changes": "Niezapisane",
+    Verified: "Zweryfikowano",
+    "Verification saved":
+        "Zapisano metadane eksperta i dodano wpis do historii weryfikacji",
+    "Verification entry restored": "Przywrócono wpis weryfikacji do formularza",
+    "Expert identifier is required":
+        "Imię lub identyfikator eksperta jest wymagany",
+    "Expert identifier is too long":
+        "Imię lub identyfikator eksperta przekracza maksymalną długość",
+    "Analysis date is required": "Data analizy jest wymagana",
+    "Invalid analysis date format":
+        "Nieprawidłowy format daty analizy (oczekiwano RRRR-MM-DD)",
+    "Confidence level must be between 1 and 5":
+        "Poziom pewności musi mieścić się w skali 1–5",
+    "Note exceeds maximum length":
+        "Notatka przekracza maksymalną długość (1000 znaków)",
+    "Use default expert": "Użyj domyślnego",
 };
 
 export default d;

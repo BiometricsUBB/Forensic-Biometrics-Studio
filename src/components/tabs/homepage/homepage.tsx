@@ -194,7 +194,7 @@ export function Homepage() {
                                         defaultSize={25}
                                         minSize={2}
                                     >
-                                        <div className="flex h-full w-full bg-muted/30 rounded-lg border border-border/30">
+                                        <div className="flex h-full w-full min-w-0 overflow-hidden bg-muted/30 rounded-lg border border-border/30">
                                             <InformationTabs />
                                         </div>
                                     </ResizablePanel>
@@ -228,7 +228,7 @@ export function Homepage() {
                                         defaultSize={25}
                                         minSize={2}
                                     >
-                                        <div className="flex h-full w-full bg-muted/30 rounded-lg border border-border/30">
+                                        <div className="flex h-full w-full min-w-0 overflow-hidden bg-muted/30 rounded-lg border border-border/30">
                                             <InformationTabs />
                                         </div>
                                     </ResizablePanel>

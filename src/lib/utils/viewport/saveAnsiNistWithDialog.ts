@@ -9,6 +9,8 @@ import { Sprite } from "pixi.js";
 import { RayMarking } from "@/lib/markings/RayMarking";
 import { MARKING_CLASS } from "@/lib/markings/MARKING_CLASS";
 import { MarkingTypesStore } from "@/lib/stores/MarkingTypes/MarkingTypes";
+import { ExpertMetadataStore } from "@/lib/stores/ExpertMetadata";
+import { serializeExpertRecordXml } from "@/lib/ansi-nist-itl/MinutiaeXmlSerializer";
 import {
     TYPE_ID_BIFURCATION,
     TYPE_ID_RIDGE_ENDING,
@@ -96,6 +98,10 @@ export async function saveAnsiNist(filePath: string, viewport: Viewport) {
     const currentDate = new Date().toISOString().split("T")[0];
     const currentDateTime = new Date().toISOString();
 
+    const expertRecord =
+        ExpertMetadataStore(canvasId).actions.record.getExportRecord();
+    const expertRecordXml = serializeExpertRecordXml(expertRecord);
+
     const xmlContent = `<?xml version="1.0" encoding="UTF-8"?>
 <itl:NISTBiometricInformationExchangePackage
     xmlns:itl="http://biometrics.nist.gov/standard/2011"
@@ -116,7 +122,7 @@ export async function saveAnsiNist(filePath: string, viewport: Viewport) {
         </biom:ImageReferenceIdentification>
         <biom:FrictionRidgeDetail>
             ${minutiaeXml}
-        </biom:FrictionRidgeDetail>
+        </biom:FrictionRidgeDetail>${expertRecordXml ? `\n${expertRecordXml}` : ""}
     </itl:PackageMinutiaeRecord>
 
     ${

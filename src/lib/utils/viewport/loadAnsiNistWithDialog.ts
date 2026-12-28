@@ -1,6 +1,8 @@
 import { CanvasMetadata } from "@/components/pixi/canvas/hooks/useCanvasContext";
 import { showErrorDialog } from "@/lib/errors/showErrorDialog";
 import { MarkingsStore } from "@/lib/stores/Markings";
+import { ExpertMetadataStore } from "@/lib/stores/ExpertMetadata";
+import { deserializeExpertRecordFromXml } from "@/lib/ansi-nist-itl/MinutiaeXmlSerializer";
 import {
     open as openFileSelectionDialog,
     message,
@@ -164,6 +166,15 @@ export async function loadAnsiNist(filePath: string, viewport: Viewport) {
         MarkingsStore(canvasId).actions.markings.addManyForLoading(
             importedMarkings
         );
+    }
+
+    const importedExpertRecord = deserializeExpertRecordFromXml(xmlDoc);
+    if (importedExpertRecord) {
+        ExpertMetadataStore(canvasId).actions.record.loadFromImport(
+            importedExpertRecord
+        );
+    } else {
+        ExpertMetadataStore(canvasId).actions.record.reset();
     }
 }
 

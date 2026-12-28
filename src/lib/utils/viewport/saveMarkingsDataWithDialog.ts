@@ -25,6 +25,8 @@ import { BoundingBoxMarking } from "@/lib/markings/BoundingBoxMarking";
 import { toast } from "sonner";
 import { GlobalStateStore } from "@/lib/stores/GlobalState";
 import { PointsMarkingClass } from "@/lib/markings/PointsMarkingClass";
+import { ExpertMetadataStore } from "@/lib/stores/ExpertMetadata";
+import { TraceExpertRecord } from "@/lib/types/expert-metadata";
 
 type ImageInfo = {
     name: string | null;
@@ -43,6 +45,7 @@ export type ExportObject = {
         compared_image: ImageInfo | null;
         workingMode: WORKING_MODE;
         types: { id: string; name: string }[];
+        expertRecord?: TraceExpertRecord;
     };
     data: {
         markings: {
@@ -91,6 +94,8 @@ async function getData(
 
     const { workingMode } = WorkingModeStore.state;
     const { markings } = MarkingsStore(id).state;
+    const expertRecord =
+        ExpertMetadataStore(id).actions.record.getExportRecord();
 
     const exportObject: ExportObject = {
         metadata: {
@@ -114,6 +119,7 @@ async function getData(
                         )
                 )
                 .map(c => ({ id: c.id, name: c.name })),
+            ...(expertRecord ? { expertRecord } : {}),
         },
         data: {
             markings: markings.map(m => ({
