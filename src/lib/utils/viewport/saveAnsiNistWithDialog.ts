@@ -5,7 +5,7 @@ import { save as saveFileSelectionDialog } from "@tauri-apps/plugin-dialog";
 import { t } from "i18next";
 import { Viewport } from "pixi-viewport";
 import { writeTextFile } from "@tauri-apps/plugin-fs";
-import { Sprite } from "pixi.js";
+import { BaseImageResource, Sprite } from "pixi.js";
 import { RayMarking } from "@/lib/markings/RayMarking";
 import { MARKING_CLASS } from "@/lib/markings/MARKING_CLASS";
 import { MarkingTypesStore } from "@/lib/stores/MarkingTypes/MarkingTypes";
@@ -16,6 +16,24 @@ import {
     TYPE_ID_RIDGE_ENDING,
 } from "./autoMarkWithSourceafis";
 
+type DrawableImageSource =
+    | HTMLImageElement
+    | HTMLVideoElement
+    | HTMLCanvasElement
+    | ImageBitmap
+    | OffscreenCanvas;
+
+function isDrawableImageSource(source: unknown): source is DrawableImageSource {
+    return (
+        source instanceof HTMLImageElement ||
+        source instanceof HTMLVideoElement ||
+        source instanceof HTMLCanvasElement ||
+        source instanceof ImageBitmap ||
+        (typeof OffscreenCanvas !== "undefined" &&
+            source instanceof OffscreenCanvas)
+    );
+}
+
 function getBase64FromSprite(sprite: Sprite): string | null {
     try {
         const canvas = document.createElement("canvas");
@@ -24,10 +42,12 @@ function getBase64FromSprite(sprite: Sprite): string | null {
         const ctx = canvas.getContext("2d");
         if (!ctx) return null;
 
-        // @ts-expect-error resource source might be an ImageBitmap or HTMLImageElement
-        const { source } = sprite.texture.baseTexture.resource;
-        if (source) {
-            ctx.drawImage(source, 0, 0);
+        const { resource } = sprite.texture.baseTexture;
+        if (
+            resource instanceof BaseImageResource &&
+            isDrawableImageSource(resource.source)
+        ) {
+            ctx.drawImage(resource.source, 0, 0);
             return canvas.toDataURL("image/png").split(",")[1] ?? null;
         }
         return null;

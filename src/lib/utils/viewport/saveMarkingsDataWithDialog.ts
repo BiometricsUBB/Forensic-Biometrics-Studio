@@ -73,10 +73,8 @@ function getImageData(picture: Sprite | undefined): ImageInfo | null {
 
     return {
         name: picture.name,
-        // @ts-expect-error custom property
-        path: picture.path,
-        // @ts-expect-error custom property
-        sha256: picture.hash,
+        path: picture.path ?? null,
+        sha256: picture.hash ?? "",
         size: {
             width: texture.width,
             height: texture.height,

@@ -13,7 +13,6 @@ export const emitFitEvents = (
     type: FitEvent["type"]
 ) => {
     viewport?.emit("moved", {
-        // @ts-expect-error - fitWorld is not in the type
         type,
         viewport,
     });

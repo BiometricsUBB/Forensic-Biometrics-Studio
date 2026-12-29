@@ -184,8 +184,7 @@ const getSpriteBitmap = async (canvasId: CANVAS_ID): Promise<ImageBitmap> => {
     ) as PIXI.Sprite | undefined;
     if (!sprite) throw new Error(tr("Shoeprint load images first"));
 
-    // @ts-expect-error the loader stores the source path on the sprite
-    const path = (sprite.path as string | null) ?? null;
+    const path = sprite.path ?? null;
     if (!path) throw new Error(tr("Shoeprint image has no path"));
 
     const bytes = await readFile(path);

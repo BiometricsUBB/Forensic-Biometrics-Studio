@@ -60,7 +60,6 @@ export function Homepage() {
             | Sprite
             | undefined;
 
-        // @ts-expect-error custom property
         if (!sprite || sprite.path !== originalPath) {
             return false;
         }

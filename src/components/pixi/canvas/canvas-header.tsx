@@ -359,9 +359,8 @@ export function CanvasHeader({ className, ...props }: CanvasHeaderProps) {
                                 x => x instanceof Sprite
                             ) as Sprite | undefined;
 
-                            let imagePath: string | undefined;
+                            let imagePath: string | null | undefined;
                             if (sprite) {
-                                // @ts-expect-error custom property
                                 imagePath = sprite.path;
                             }
 

@@ -59,7 +59,6 @@ function getImagePathFromViewport(viewport: Viewport): string {
 
     if (!sprite) throw new Error("No image loaded in viewport");
 
-    // @ts-expect-error custom property should exist
     const spritePath: string | null = sprite.path ?? null;
 
     if (!spritePath) throw new Error("Image filename not available");

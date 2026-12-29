@@ -16,8 +16,7 @@ export const getSystemId = async (): Promise<string> => {
 };
 
 export const getSpritePath = (sprite: PIXI.Sprite): string | null => {
-    // @ts-expect-error custom property
-    const path = sprite.path as string | null;
+    const path = sprite.path ?? null;
     return path || null;
 };
 

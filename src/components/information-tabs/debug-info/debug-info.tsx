@@ -20,14 +20,15 @@ export type TableKeys = {
 
 export type EventName = Exclude<keyof DisplayObjectEvents, symbol>;
 
-function getNestedValue(obj: unknown, keys: string[]): string | number {
-    const value = keys.reduce(
-        // eslint-disable-next-line security/detect-object-injection
-        // @ts-expect-error keys are always strings
-        // eslint-disable-next-line security/detect-object-injection
-        (acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined),
-        obj
-    ) as string | number;
+function getNestedValue(obj: unknown, keys: string[]): unknown {
+    const value = keys.reduce<unknown>((acc, key) => {
+        if (acc !== null && typeof acc === "object") {
+            const record = acc as Record<string, unknown>;
+            // eslint-disable-next-line security/detect-object-injection
+            return record[key];
+        }
+        return undefined;
+    }, obj);
 
     if (typeof value === "number") {
         if (Math.abs(value) >= 100) return +value.toFixed(1);
